@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark theme tokens — always dark */
+    --background: 0.115 0.018 242;
+    --foreground: 0.97 0.01 240;
+    --card: 0.155 0.022 242;
+    --card-foreground: 0.97 0.01 240;
+    --popover: 0.18 0.025 240;
+    --popover-foreground: 0.97 0.01 240;
+    --primary: 0.62 0.2 254;
+    --primary-foreground: 0.97 0.01 240;
+    --secondary: 0.22 0.025 240;
+    --secondary-foreground: 0.97 0.01 240;
+    --muted: 0.22 0.02 240;
+    --muted-foreground: 0.65 0.025 230;
+    --accent: 0.65 0.15 210;
+    --accent-foreground: 0.97 0.01 240;
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.28 0.025 235;
+    --input: 0.25 0.025 235;
+    --ring: 0.62 0.2 254;
+    --chart-1: 0.62 0.2 254;
+    --chart-2: 0.65 0.15 210;
+    --chart-3: 0.75 0.18 160;
+    --chart-4: 0.7 0.22 30;
+    --chart-5: 0.65 0.24 300;
+    --sidebar: 0.155 0.022 242;
+    --sidebar-foreground: 0.97 0.01 240;
+    --sidebar-primary: 0.62 0.2 254;
+    --sidebar-primary-foreground: 0.97 0.01 240;
+    --sidebar-accent: 0.22 0.025 240;
+    --sidebar-accent-foreground: 0.97 0.01 240;
+    --sidebar-border: 0.28 0.025 235;
+    --sidebar-ring: 0.62 0.2 254;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background: linear-gradient(
+      160deg,
+      oklch(0.115 0.018 242) 0%,
+      oklch(0.1 0.015 248) 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: oklch(0.155 0.022 242 / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.28 0.025 235 / 0.6);
+  }
+
+  .blue-glow {
+    box-shadow: 0 0 30px oklch(0.62 0.2 254 / 0.15), 0 0 60px
+      oklch(0.62 0.2 254 / 0.08);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.62 0.2 254),
+      oklch(0.65 0.15 210)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-divider {
+    border-top: 1px solid oklch(0.28 0.025 235 / 0.4);
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Progress bar animation */
+  .progress-bar {
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(
+      90deg,
+      oklch(0.62 0.2 254),
+      oklch(0.65 0.15 210)
+    );
+  }
+}
